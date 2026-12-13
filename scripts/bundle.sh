@@ -40,6 +40,15 @@ sed -e "s/__VERSION__/$VERSION/" -e "s/__BUILD__/$BUILD/" Resources/Info.plist >
 plutil -lint "$APP/Contents/Info.plist"
 lipo -info "$APP/Contents/MacOS/WiFiSpeedScout"
 
+# App icon: render every size from the 1024px master and pack into an .icns.
+ICONSET="$(mktemp -d)/AppIcon.iconset"
+mkdir -p "$ICONSET"
+for size in 16 32 128 256 512; do
+  sips -z $size $size Resources/AppIcon.png --out "$ICONSET/icon_${size}x${size}.png" >/dev/null
+  sips -z $((size * 2)) $((size * 2)) Resources/AppIcon.png --out "$ICONSET/icon_${size}x${size}@2x.png" >/dev/null
+done
+iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
+
 if [ -n "$SIGN_IDENTITY" ]; then
   codesign --force --options runtime --timestamp --entitlements Resources/WiFiSpeedScout.entitlements --sign "$SIGN_IDENTITY" "$APP"
 else
@@ -54,12 +63,16 @@ if [ -n "$SIGN_IDENTITY" ]; then
   rm -f dist/notarize.zip
 fi
 
-# Drag-and-drop DMG: the app next to an Applications shortcut.
-STAGING="$(mktemp -d)"
-ditto "$APP" "$STAGING/$NAME.app"
-ln -s /Applications "$STAGING/Applications"
-hdiutil create -volname "$NAME" -srcfolder "$STAGING" -fs HFS+ -format UDZO -ov "$DMG"
-rm -rf "$STAGING"
+# Drag-and-drop DMG: custom background with an arrow, app on the left, Applications shortcut on the right.
+WORK="$(mktemp -d)"
+tiffutil -cathidpicheck Resources/dmg/background.png Resources/dmg/background@2x.png -out "$WORK/background.tiff"
+python3 -m venv "$WORK/venv"
+"$WORK/venv/bin/pip" install --quiet dmgbuild
+rm -f "$DMG"
+"$WORK/venv/bin/dmgbuild" -s scripts/dmg_settings.py \
+  -D app="$APP" -D background="$WORK/background.tiff" -D icon="$APP/Contents/Resources/AppIcon.icns" \
+  "$NAME" "$DMG"
+rm -rf "$WORK"
 
 if [ -n "$SIGN_IDENTITY" ]; then
   codesign --force --timestamp --sign "$SIGN_IDENTITY" "$DMG"

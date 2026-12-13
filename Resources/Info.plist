@@ -8,6 +8,8 @@
     <string>WiFi Speed Scout</string>
     <key>CFBundleExecutable</key>
     <string>WiFiSpeedScout</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>io.github.mrinal-rangers.wifi-speed-scout</string>
     <key>CFBundleInfoDictionaryVersion</key>
