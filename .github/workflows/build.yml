@@ -13,6 +13,14 @@ permissions:
 jobs:
   build:
     runs-on: macos-latest
+    env:
+      # Optional. When these repository secrets are set the app is signed with a Developer ID
+      # and notarized by Apple, so it opens without any Gatekeeper warning. See README → "Signing & notarization".
+      MACOS_CERT_P12_BASE64: ${{ secrets.MACOS_CERT_P12_BASE64 }}
+      MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
 
@@ -22,18 +30,38 @@ jobs:
       - name: Test
         run: swift test
 
-      - name: Build app bundle
+      - name: Import Developer ID certificate
+        if: env.MACOS_CERT_P12_BASE64 != ''
+        run: |
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(uuidgen)"
+          echo "$MACOS_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 3600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/cert.p12" -P "$MACOS_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          IDENTITY="$(security find-identity -v -p codesigning "$KEYCHAIN" | grep 'Developer ID Application' | head -1 | sed -E 's/.*"(.*)".*/\1/')"
+          echo "SIGN_IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
+          rm "$RUNNER_TEMP/cert.p12"
+
+      - name: Build app, DMG and zip
         run: bash scripts/bundle.sh "${{ github.ref_type == 'tag' && github.ref_name || '0.0.0-dev' }}"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: WiFiSpeedScout-macOS
-          path: dist/WiFiSpeedScout-macOS.zip
+          path: |
+            dist/WiFiSpeedScout.dmg
+            dist/WiFiSpeedScout-macOS.zip
 
       - name: Publish release
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/WiFiSpeedScout-macOS.zip
+          files: |
+            dist/WiFiSpeedScout.dmg
+            dist/WiFiSpeedScout-macOS.zip
           generate_release_notes: true

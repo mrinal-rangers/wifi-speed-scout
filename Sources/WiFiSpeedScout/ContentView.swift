@@ -34,7 +34,7 @@ struct ContentView: View {
                 .font(.system(size: 26))
                 .foregroundStyle(.tint)
             VStack(alignment: .leading, spacing: 1) {
-                Text("Wi-Fi Speed Scout").font(.headline)
+                Text("WiFi Speed Scout").font(.headline)
                 Text("Saved networks in range").font(.caption).foregroundStyle(.secondary)
             }
             Spacer()

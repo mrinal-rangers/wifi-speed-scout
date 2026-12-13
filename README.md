@@ -1,8 +1,8 @@
-# Wi-Fi Speed Scout
+# WiFi Speed Scout
 
 **See how fast each of your saved Wi-Fi networks really is — before you commit to one.**
 
-Wi-Fi Speed Scout is a small, open-source macOS app (window + menu bar) that finds every nearby Wi-Fi network you already have a password for, briefly joins each one, measures its real internet speed, and then puts you back on the network you started on. Each network shows a loader while it is being tested, followed by download / upload / ping results, and the fastest one gets a **Fastest** badge.
+WiFi Speed Scout is a small, open-source macOS app (window + menu bar) that finds every nearby Wi-Fi network you already have a password for, briefly joins each one, measures its real internet speed, and then puts you back on the network you started on. Each network shows a loader while it is being tested, followed by download / upload / ping results, and the fastest one gets a **Fastest** badge.
 
 [![Build](https://github.com/mrinal-rangers/wifi-speed-scout/actions/workflows/build.yml/badge.svg)](https://github.com/mrinal-rangers/wifi-speed-scout/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -10,7 +10,7 @@ Wi-Fi Speed Scout is a small, open-source macOS app (window + menu bar) that fin
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ ◉ Wi-Fi Speed Scout                         ⟳   [ Test All ] │
+│ ◉ WiFi Speed Scout                         ⟳   [ Test All ] │
 │   Saved networks in range                                    │
 ├──────────────────────────────────────────────────────────────┤
 │ 📶 Home-5G  🔒 Connected            ↓ 412 Mbps  ↑ 38.2 Mbps  │
@@ -27,35 +27,30 @@ Wi-Fi Speed Scout is a small, open-source macOS app (window + menu bar) that fin
 
 ## Download
 
-➡️ **[Download the latest release (WiFiSpeedScout-macOS.zip)](https://github.com/mrinal-rangers/wifi-speed-scout/releases/latest/download/WiFiSpeedScout-macOS.zip)** — universal binary (Apple silicon + Intel), macOS 13 Ventura or later.
+➡️ **[Download WiFi Speed Scout (DMG)](https://github.com/mrinal-rangers/wifi-speed-scout/releases/latest/download/WiFiSpeedScout.dmg)**. It's a universal binary for Apple silicon and Intel and needs macOS 13 Ventura or later.
 
-Builds from every commit are also available as artifacts on the [Actions tab](https://github.com/mrinal-rangers/wifi-speed-scout/actions/workflows/build.yml).
+A [zip](https://github.com/mrinal-rangers/wifi-speed-scout/releases/latest/download/WiFiSpeedScout-macOS.zip) is also available, and every commit's build is on the [Actions tab](https://github.com/mrinal-rangers/wifi-speed-scout/actions/workflows/build.yml).
 
 ## Install
 
-### Quickest: one-line install (recommended)
+1. Open **WiFiSpeedScout.dmg**.
+2. Drag **WiFi Speed Scout** onto the **Applications** folder shortcut.
+3. Launch it from Applications or Launchpad. It opens as a window and adds a Wi-Fi icon to the menu bar.
 
-Paste this into **Terminal**:
+### "Apple could not verify…" on first launch
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/mrinal-rangers/wifi-speed-scout/main/scripts/install.sh | bash
-```
+macOS shows this for any downloaded app that Apple hasn't **notarized**. Notarization requires a paid Apple Developer account; the build pipeline already supports it (see [Signing & notarization](#signing--notarization)), and once it's enabled the warning disappears. Until then, after clicking **Done** (not *Move to Bin*):
 
-It downloads the latest release into `/Applications` and opens it. Files downloaded with `curl` aren't quarantined, so macOS won't block the app ([see the script](scripts/install.sh)).
+- **macOS 15 Sequoia and later:** **System Settings → Privacy & Security** → scroll to *"WiFi Speed Scout" was blocked* → **Open Anyway** → enter your password. You only need to do this once.
+- **macOS 13–14:** right-click the app → **Open** → **Open**.
+- **Or skip the warning entirely** with the one-line installer (files fetched by `curl` aren't quarantined; [see the script](scripts/install.sh)):
 
-### Manual install
-
-1. Download and unzip `WiFiSpeedScout-macOS.zip`.
-2. Drag **Wi-Fi Speed Scout.app** into `/Applications`.
-3. The app is open source and ad-hoc signed but **not notarized by Apple** (notarization requires a paid Apple Developer account). The first time you open it, macOS shows **"Wi-Fi Speed Scout" Not Opened: Apple could not verify…**. Click **Done** (not *Move to Bin*), then allow it:
-   - **macOS 15 Sequoia and later:** open **System Settings → Privacy & Security**, scroll down to *"Wi-Fi Speed Scout" was blocked…*, click **Open Anyway**, and confirm with your password. (Right-click → Open no longer works around this on Sequoia.)
-   - **macOS 13–14:** right-click the app → **Open** → **Open**.
-   - **Any version, from Terminal:** `xattr -dr com.apple.quarantine "/Applications/Wi-Fi Speed Scout.app"`
-4. Launch it. You'll find it both as a window and as a Wi-Fi icon in the menu bar.
-
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/mrinal-rangers/wifi-speed-scout/main/scripts/install.sh | bash
+  ```
 ## How it works
 
-macOS cannot measure a network's internet throughput without actually being connected to it — signal strength alone says nothing about the speed of the line behind the router. So Wi-Fi Speed Scout does the honest thing:
+macOS cannot measure a network's internet throughput without actually being connected to it — signal strength alone says nothing about the speed of the line behind the router. So WiFi Speed Scout does the honest thing:
 
 1. **Scan** for nearby networks with CoreWLAN.
 2. **Filter** to networks that have saved credentials on this Mac (CoreWLAN profiles + `networksetup -listpreferredwirelessnetworks`), plus the one you're on.
@@ -85,8 +80,8 @@ Requires Xcode 15+ (Swift 5.9) on macOS 13+.
 git clone https://github.com/mrinal-rangers/wifi-speed-scout.git
 cd wifi-speed-scout
 swift test                    # unit tests for the core logic
-bash scripts/bundle.sh 1.0.0  # builds dist/Wi-Fi Speed Scout.app and a zip
-open "dist/Wi-Fi Speed Scout.app"
+bash scripts/bundle.sh 1.0.0  # builds dist/WiFi Speed Scout.app, WiFiSpeedScout.dmg and a zip
+open "dist/WiFi Speed Scout.app"
 ```
 
 > Run the bundled `.app`, not `swift run` — the Location permission prompt needs the `Info.plist` that only the bundle has.
@@ -103,6 +98,19 @@ scripts/bundle.sh       # universal build, .app bundling and ad-hoc codesigning
 .github/workflows/      # CI on macos-latest: test, bundle, upload artifact, publish release on tags
 ```
 
+### Signing & notarization
+
+CI ad-hoc signs by default. To ship a build that opens with **no Gatekeeper warning**, add these repository secrets (Settings → Secrets and variables → Actions) and push a `v*` tag:
+
+| Secret | Value |
+| --- | --- |
+| `MACOS_CERT_P12_BASE64` | Your *Developer ID Application* certificate + key exported as .p12, base64-encoded (`base64 -i cert.p12 \| pbcopy`) |
+| `MACOS_CERT_PASSWORD` | The .p12 export password |
+| `APPLE_ID` | Your Apple ID email |
+| `APPLE_TEAM_ID` | Your 10-character Team ID |
+| `APPLE_APP_PASSWORD` | An [app-specific password](https://support.apple.com/102654) for that Apple ID |
+
+The workflow then signs with the hardened runtime, notarizes the app and DMG with `notarytool`, and staples the tickets.
 ## Tech stack
 
 Swift 5.9 · SwiftUI (`Window` + `MenuBarExtra`) · CoreWLAN · CoreLocation · Security/Keychain · URLSession async/await · Swift Package Manager · XCTest · GitHub Actions (macOS runners, universal binary, ad-hoc codesign, automated releases).
