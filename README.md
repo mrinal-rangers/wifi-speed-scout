@@ -2,7 +2,7 @@
 
 **See how fast each of your saved Wi-Fi networks really is — before you commit to one.**
 
-WiFi Speed Scout is a small, open-source macOS app (window + menu bar) that finds every nearby Wi-Fi network you already have a password for, briefly joins each one, measures its real internet speed, and then puts you back on the network you started on. Each network shows a loader while it is being tested, followed by download / upload / ping results, and the fastest one gets a **Fastest** badge.
+WiFi Speed Scout is a small, open-source macOS menu bar app that finds every nearby Wi-Fi network you already have a password for, briefly joins each one, measures its real internet speed, and then puts you back on the network you started on. Each network shows a loader while it is being tested, followed by download / upload / ping results, and the fastest one gets a **Fastest** badge.
 
 [![Build](https://github.com/mrinal-rangers/wifi-speed-scout/actions/workflows/build.yml/badge.svg)](https://github.com/mrinal-rangers/wifi-speed-scout/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -35,7 +35,7 @@ A [zip](https://github.com/mrinal-rangers/wifi-speed-scout/releases/latest/downl
 
 1. Open **WiFiSpeedScout.dmg**.
 2. Drag **WiFi Speed Scout** onto the **Applications** folder shortcut.
-3. Launch it from Applications or Launchpad. It opens as a window and adds a Wi-Fi icon to the menu bar.
+3. Launch it from Applications or Launchpad. A Wi-Fi icon appears in the menu bar (top-right of the screen). Click it to open the panel. There is no Dock icon or window. The app adds itself to **Open at login** on first launch, so the icon stays in the menu bar after restarts. Untick **Open at login** in the panel to turn this off, or click **Quit** to close the app.
 
 ### "Apple could not verify…" on first launch
 
@@ -113,7 +113,7 @@ CI ad-hoc signs by default. To ship a build that opens with **no Gatekeeper warn
 The workflow then signs with the hardened runtime, notarizes the app and DMG with `notarytool`, and staples the tickets.
 ## Tech stack
 
-Swift 5.9 · SwiftUI (`Window` + `MenuBarExtra`) · CoreWLAN · CoreLocation · Security/Keychain · URLSession async/await · Swift Package Manager · XCTest · GitHub Actions (macOS runners, universal binary, ad-hoc codesign, automated releases).
+Swift 5.9 · SwiftUI `MenuBarExtra` (menu bar–only, `LSUIElement`) · ServiceManagement (`SMAppService` login item) · CoreWLAN · CoreLocation · Security/Keychain · URLSession async/await · Swift Package Manager · XCTest · GitHub Actions (macOS runners, universal binary, ad-hoc codesign, automated releases).
 
 ## Limitations
 

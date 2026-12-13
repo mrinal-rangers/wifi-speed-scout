@@ -19,7 +19,7 @@ codesign --verify --deep --strict --verbose=2 "$APP" 2>&1 | tee -a "$OUT/codesig
 file "$APP/Contents/MacOS/WiFiSpeedScout" | tee -a "$OUT/codesign.txt"
 otool -L "$APP/Contents/MacOS/WiFiSpeedScout" | tee -a "$OUT/codesign.txt"
 
-open "$APP" 2>&1 | tee "$OUT/open.txt"
+open "$APP" --args --open-panel 2>&1 | tee "$OUT/open.txt"
 sleep 20
 screencapture -x "$OUT/screen.png" || true
 ps axo pid,stat,command | grep -i '[W]iFiSpeedScout' | tee "$OUT/process.txt"

@@ -4,6 +4,7 @@ import WiFiSpeedScoutCore
 
 struct ContentView: View {
     @ObservedObject var model: ScoutViewModel
+    @ObservedObject var loginItem: LoginItem
 
     var body: some View {
         VStack(spacing: 0) {
@@ -25,7 +26,10 @@ struct ContentView: View {
             footer
         }
         .frame(minWidth: 460, minHeight: 380)
-        .task { await model.onAppear() }
+        .task {
+            loginItem.refresh()
+            await model.onAppear()
+        }
     }
 
     private var header: some View {
@@ -98,11 +102,16 @@ struct ContentView: View {
                 ProgressView().controlSize(.small)
                 Text(status)
             } else {
-                Text("Testing switches Wi-Fi briefly; you're reconnected afterwards.")
+                Text("Wi-Fi switches briefly while testing.")
             }
             Spacer()
+            Toggle("Open at login", isOn: Binding(get: { loginItem.isEnabled }, set: { loginItem.set($0) }))
+                .toggleStyle(.checkbox)
+                .help("Keep the WiFi Speed Scout icon in the menu bar after you restart your Mac")
+            Button("Quit") { NSApp.terminate(nil) }
+                .buttonStyle(.borderless)
+                .keyboardShortcut("q")
         }
-        .font(.caption)
         .foregroundStyle(.secondary)
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
