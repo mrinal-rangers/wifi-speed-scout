@@ -49,6 +49,17 @@ jobs:
       - name: Build app, DMG and zip
         run: bash scripts/bundle.sh "${{ github.ref_type == 'tag' && github.ref_name || '0.0.0-dev' }}"
 
+      - name: Smoke test (install from DMG and launch)
+        run: bash scripts/smoke_test.sh
+
+      - name: Upload smoke-test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-test
+          path: dist/smoke
+          if-no-files-found: ignore
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
