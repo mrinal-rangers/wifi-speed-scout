@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleDisplayName</key>
+    <string>Wi-Fi Speed Scout</string>
+    <key>CFBundleExecutable</key>
+    <string>WiFiSpeedScout</string>
+    <key>CFBundleIdentifier</key>
+    <string>io.github.mrinal-rangers.wifi-speed-scout</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>Wi-Fi Speed Scout</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>__VERSION__</string>
+    <key>CFBundleVersion</key>
+    <string>__BUILD__</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.utilities</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>macOS only reveals nearby Wi-Fi network names to apps with Location access. Wi-Fi Speed Scout never uses or stores your location.</string>
+    <key>NSLocationUsageDescription</key>
+    <string>macOS only reveals nearby Wi-Fi network names to apps with Location access. Wi-Fi Speed Scout never uses or stores your location.</string>
+    <key>NSHumanReadableCopyright</key>
+    <string>MIT License</string>
+</dict>
+</plist>
