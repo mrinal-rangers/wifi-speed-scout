@@ -33,11 +33,24 @@ Builds from every commit are also available as artifacts on the [Actions tab](ht
 
 ## Install
 
+### Quickest: one-line install (recommended)
+
+Paste this into **Terminal**:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mrinal-rangers/wifi-speed-scout/main/scripts/install.sh | bash
+```
+
+It downloads the latest release into `/Applications` and opens it. Files downloaded with `curl` aren't quarantined, so macOS won't block the app ([see the script](scripts/install.sh)).
+
+### Manual install
+
 1. Download and unzip `WiFiSpeedScout-macOS.zip`.
 2. Drag **Wi-Fi Speed Scout.app** into `/Applications`.
-3. The app is ad-hoc signed, not notarized, so Gatekeeper will block the first launch. Either
-   - right-click the app → **Open** → **Open**, or
-   - run `xattr -dr com.apple.quarantine "/Applications/Wi-Fi Speed Scout.app"`.
+3. The app is open source and ad-hoc signed but **not notarized by Apple** (notarization requires a paid Apple Developer account). The first time you open it, macOS shows **"Wi-Fi Speed Scout" Not Opened: Apple could not verify…**. Click **Done** (not *Move to Bin*), then allow it:
+   - **macOS 15 Sequoia and later:** open **System Settings → Privacy & Security**, scroll down to *"Wi-Fi Speed Scout" was blocked…*, click **Open Anyway**, and confirm with your password. (Right-click → Open no longer works around this on Sequoia.)
+   - **macOS 13–14:** right-click the app → **Open** → **Open**.
+   - **Any version, from Terminal:** `xattr -dr com.apple.quarantine "/Applications/Wi-Fi Speed Scout.app"`
 4. Launch it. You'll find it both as a window and as a Wi-Fi icon in the menu bar.
 
 ## How it works
