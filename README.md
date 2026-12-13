@@ -35,7 +35,7 @@ A [zip](https://github.com/mrinal-rangers/wifi-speed-scout/releases/latest/downl
 
 1. Open **WiFiSpeedScout.dmg**.
 2. Drag **WiFi Speed Scout** onto the **Applications** folder shortcut.
-3. Launch it from Applications or Launchpad. A Wi-Fi icon appears in the menu bar (top-right of the screen). Click it to open the panel. There is no Dock icon or window. The app adds itself to **Open at login** on first launch, so the icon stays in the menu bar after restarts. Untick **Open at login** in the panel to turn this off, or click **Quit** to close the app.
+3. Launch it from Applications or Launchpad. A speedometer icon appears in the menu bar (top-right of the screen). Click it to open the panel. There is no Dock icon or window. The app adds itself to **Open at login** on first launch, so the icon stays in the menu bar after restarts. Untick **Open at login** in the panel to turn this off, or click **Quit** to close the app.
 
 ### "Apple could not verify…" on first launch
 

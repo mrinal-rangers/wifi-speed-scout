@@ -12,7 +12,7 @@ struct WiFiSpeedScoutApp: App {
             ContentView(model: model, loginItem: loginItem)
                 .frame(width: 460, height: 460)
         } label: {
-            Image(systemName: model.isTesting ? "wifi.circle.fill" : "wifi")
+            Image(systemName: model.isTesting ? "arrow.down.circle" : "speedometer")
         }
         .menuBarExtraStyle(.window)
     }
